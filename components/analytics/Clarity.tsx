@@ -66,11 +66,12 @@ window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});`}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-4 left-4 right-4 z-[70] max-w-md rounded-2xl border border-white/10 bg-night-2/95 p-5 text-sm text-fog shadow-deep backdrop-blur-xl sm:right-auto"
+            className="fixed bottom-4 left-4 right-4 z-[70] max-w-md rounded-2xl border-2 border-gold bg-cream p-5 text-sm text-ink-2 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.7)] sm:right-auto"
           >
+            <p className="mb-2 text-base font-semibold text-ink">Você aceita cookies de análise?</p>
             <p className="leading-relaxed">
               Usamos o Microsoft Clarity para ver como o site é usado (cliques e rolagem) e deixar a página melhor. Ele só liga se você aceitar.{" "}
-              <a href={legais[0].href} className="text-cream underline underline-offset-2 hover:text-gold">
+              <a href={legais[0].href} className="font-medium text-ink underline underline-offset-2 hover:text-red">
                 Política de privacidade
               </a>
             </p>
@@ -78,7 +79,7 @@ window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});`}
               <button type="button" onClick={() => decidir("sim")} className="flex-1 rounded-full bg-cta px-4 py-2.5 font-semibold text-white transition hover:bg-cta-strong">
                 Aceitar
               </button>
-              <button type="button" onClick={() => decidir("nao")} className="flex-1 rounded-full border border-white/20 px-4 py-2.5 font-semibold text-cream transition hover:border-white/40">
+              <button type="button" onClick={() => decidir("nao")} className="flex-1 rounded-full border border-ink/25 px-4 py-2.5 font-semibold text-ink transition hover:border-ink/50">
                 Recusar
               </button>
             </div>
