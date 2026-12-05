@@ -1,21 +1,29 @@
 import { Plus } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import Botao from "@/components/ui/Botao";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { faq } from "@/lib/conteudo";
 
-export default function Faq() {
+type Props = {
+  itens?: { p: string; r: string }[];
+  titulo?: string;
+  /** Link para a página com todas as perguntas (usado na Home). */
+  verTodas?: boolean;
+};
+
+export default function Faq({ itens = faq, titulo = "Ficou alguma dúvida?", verTodas = false }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+    mainEntity: itens.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
   };
-  const meio = Math.ceil(faq.length / 2);
-  const colunas = [faq.slice(0, meio), faq.slice(meio)];
+  const meio = Math.ceil(itens.length / 2);
+  const colunas = itens.length > 6 ? [itens.slice(0, meio), itens.slice(meio)] : [itens];
   return (
     <section id="faq" className="bg-paper py-24 text-ink md:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <SectionTitle dark eyebrow="Perguntas frequentes" title="Ficou alguma dúvida?" />
-        <div className="mt-14 grid gap-x-8 lg:grid-cols-2">
+      <div className={`mx-auto px-4 sm:px-8 ${colunas.length > 1 ? "max-w-7xl" : "max-w-3xl"}`}>
+        <SectionTitle dark eyebrow="Perguntas frequentes" title={titulo} />
+        <div className={`mt-14 grid gap-x-8 ${colunas.length > 1 ? "lg:grid-cols-2" : ""}`}>
           {colunas.map((col, c) => (
             <div key={c}>
               {col.map((f) => (
@@ -32,6 +40,13 @@ export default function Faq() {
             </div>
           ))}
         </div>
+        {verTodas && (
+          <Reveal className="mt-10">
+            <Botao href="/perguntas" variante="claro" evento="ver_todas_perguntas">
+              Ver todas as perguntas
+            </Botao>
+          </Reveal>
+        )}
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </section>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { links } from "@/lib/site";
 import Reveal from "@/components/motion/Reveal";
 import Botao from "@/components/ui/Botao";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -45,7 +46,7 @@ export default function Depoimentos() {
           <div>
             <SectionTitle eyebrow="Mensagens de alunos" title="Prints reais, do jeito que chegaram" />
             <Reveal className="mt-10">
-              <Botao href="#planos">Quero ser a próxima a falar com mais confiança</Botao>
+              <Botao href={links.ctaPrincipal}>Quero ser a próxima a falar com mais confiança</Botao>
             </Reveal>
           </div>
           <div className="relative grid h-[34rem] grid-cols-2 gap-4 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] md:h-[44rem]">

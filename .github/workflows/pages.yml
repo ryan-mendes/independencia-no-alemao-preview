@@ -37,6 +37,8 @@ jobs:
           STATIC_EXPORT: "1"
           # Subcaminho do repositório (ex.: /odontoart-preview), detectado automaticamente
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Microsoft Clarity: crie a variável do repositório NEXT_PUBLIC_CLARITY_ID (Settings > Secrets and variables > Actions > Variables)
+          NEXT_PUBLIC_CLARITY_ID: ${{ vars.NEXT_PUBLIC_CLARITY_ID }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

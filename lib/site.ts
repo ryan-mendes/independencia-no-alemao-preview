@@ -33,7 +33,7 @@ export const links = {
   checkoutMensal: "https://independencianoalemao.short.gy/mensal",
   checkoutAnual: "https://independencianoalemao.short.gy/anual",
   ctaPrincipal: "/#planos",
-  ctaPrincipalTexto: "Quero entrar",
+  ctaPrincipalTexto: "Ver planos",
   whatsapp: `https://api.whatsapp.com/send?phone=${WHATSAPP_NUM}&text=${encodeURIComponent(WHATSAPP_MSG)}`,
   whatsappMatricula: `https://api.whatsapp.com/send?phone=491633720809&text=${encodeURIComponent("Quero ajuda com a matrícula")}`,
   instagram: "https://www.instagram.com/alemao.com.raville/",
@@ -52,10 +52,19 @@ export const legais = [
 
 export type NavItem = { label: string; href: string };
 
+// Menu principal: o site foi dividido em páginas curtas; a Home é a página de venda.
 export const nav: NavItem[] = [
-  { label: "Início", href: "/" },
-  { label: "Aula gratuita", href: "/aula" },
+  { label: "Método", href: "/metodo" },
+  { label: "O curso", href: "/curso" },
+  { label: "Resultados", href: "/depoimentos" },
+  { label: "Raville", href: "/raville" },
   { label: "Planos", href: "/escolha-plano" },
+  { label: "Perguntas", href: "/perguntas" },
+];
+
+/** Páginas que ficam só no rodapé. */
+export const navExtra: NavItem[] = [
+  { label: "Aula gratuita (versão completa)", href: "/aula" },
   { label: "Cursos por nível", href: "/cursos-alemao-com-raville" },
   { label: "Lista de espera", href: "/lista-de-espera" },
 ];

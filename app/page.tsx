@@ -1,32 +1,28 @@
-import Hero from "@/components/home/Hero";
-import Aula from "@/components/home/Aula";
-import Metodo from "@/components/home/Metodo";
-import ParaQuem from "@/components/home/ParaQuem";
-import Modulos from "@/components/home/Modulos";
-import Niveis from "@/components/home/Niveis";
-import Bonus from "@/components/home/Bonus";
-import Depoimentos from "@/components/home/Depoimentos";
-import Investimento from "@/components/home/Investimento";
-import Raville from "@/components/home/Raville";
+import HeroVendas from "@/components/vendas/HeroVendas";
+import Cenas from "@/components/vendas/Cenas";
+import AoVivo from "@/components/vendas/AoVivo";
+import MetodoTeaser from "@/components/vendas/MetodoTeaser";
+import ProvasTeaser from "@/components/vendas/ProvasTeaser";
+import PlanosVendas from "@/components/vendas/PlanosVendas";
+import Fechamento from "@/components/vendas/Fechamento";
+import BarraCta from "@/components/vendas/BarraCta";
 import Faq from "@/components/home/Faq";
-import CtaFinal from "@/components/home/CtaFinal";
+import { faqVendas } from "@/lib/vendas";
 
-// A Home conta a história do curso na ordem da página /aula do site atual.
+// Home = página de venda enxuta. Cada assunto longo (método, curso, depoimentos,
+// Raville, perguntas, comparação de preço) tem a sua própria página.
 export default function Home() {
   return (
     <main>
-      <Hero />
-      <Aula />
-      <Depoimentos />
-      <Metodo />
-      <ParaQuem />
-      <Modulos />
-      <Niveis />
-      <Bonus />
-      <Investimento />
-      <Raville />
-      <Faq />
-      <CtaFinal />
+      <HeroVendas />
+      <Cenas />
+      <AoVivo />
+      <MetodoTeaser />
+      <ProvasTeaser />
+      <PlanosVendas />
+      <Faq itens={faqVendas.slice(0, 5)} titulo="Antes de decidir" verTodas />
+      <Fechamento />
+      <BarraCta />
     </main>
   );
 }

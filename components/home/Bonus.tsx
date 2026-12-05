@@ -1,4 +1,5 @@
 import { Bot, Video } from "lucide-react";
+import { links } from "@/lib/site";
 import Reveal from "@/components/motion/Reveal";
 import Botao from "@/components/ui/Botao";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -30,7 +31,7 @@ export default function Bonus() {
           })}
         </div>
         <Reveal className="mt-12 text-center">
-          <Botao href="#planos">Quero garantir os bônus</Botao>
+          <Botao href={links.ctaPrincipal}>Quero garantir os bônus</Botao>
         </Reveal>
       </div>
     </section>

@@ -38,7 +38,7 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[var(--ease-cine)] ${
-        scrolled || open ? "border-b border-white/[0.06] bg-night/80 py-3 backdrop-blur-xl" : "py-5"
+        scrolled || open ? "border-b border-white/[0.06] bg-night/92 py-3 backdrop-blur-xl" : "py-5"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 sm:px-8">

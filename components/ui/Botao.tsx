@@ -7,6 +7,8 @@ type Props = {
   variante?: "cta" | "ghost" | "claro";
   className?: string;
   seta?: boolean;
+  /** Nome do evento enviado ao Microsoft Clarity no clique (ex.: "checkout_anual"). */
+  evento?: string;
 };
 
 const estilos = {
@@ -16,7 +18,7 @@ const estilos = {
 };
 
 /** Botão-link. Rotas internas usam next/link (respeita o basePath da prévia). */
-export default function Botao({ href, children, variante = "cta", className = "", seta = true }: Props) {
+export default function Botao({ href, children, variante = "cta", className = "", seta = true, evento }: Props) {
   const cls = `group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-center text-[15px] font-semibold transition duration-300 ease-[var(--ease-cine)] sm:px-7 sm:py-4 ${estilos[variante]} ${className}`;
   const conteudo = (
     <>
@@ -24,22 +26,23 @@ export default function Botao({ href, children, variante = "cta", className = ""
       {seta && <ArrowRight size={18} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />}
     </>
   );
+  const ev = evento ? { "data-clarity-event": evento } : {};
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} {...ev}>
         {conteudo}
       </Link>
     );
   }
   if (href.startsWith("#")) {
     return (
-      <a href={href} className={cls}>
+      <a href={href} className={cls} {...ev}>
         {conteudo}
       </a>
     );
   }
   return (
-    <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={cls} {...ev} target="_blank" rel="noopener noreferrer">
       {conteudo}
     </a>
   );

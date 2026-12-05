@@ -5,7 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import Botao from "@/components/ui/Botao";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { comparativo, paraQuem } from "@/lib/conteudo";
-import { img } from "@/lib/site";
+import { img, links } from "@/lib/site";
 
 export default function ParaQuem() {
   return (
@@ -35,7 +35,7 @@ export default function ParaQuem() {
               ))}
             </ul>
             <Reveal className="mt-10">
-              <Botao href="#planos">Quero mudar essa história agora</Botao>
+              <Botao href={links.ctaPrincipal}>Quero mudar essa história agora</Botao>
             </Reveal>
           </div>
         </div>

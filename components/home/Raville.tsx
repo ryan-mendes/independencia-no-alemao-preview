@@ -5,7 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import Botao from "@/components/ui/Botao";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { raville } from "@/lib/conteudo";
-import { img } from "@/lib/site";
+import { img, links } from "@/lib/site";
 
 export default function Raville() {
   return (
@@ -40,7 +40,7 @@ export default function Raville() {
             <TextReveal lang="de" text={`„${raville.lemaDe}“`} base={0.1} className="mt-3 text-lg font-light italic text-gold/90" />
           </div>
           <Reveal className="mt-10">
-            <Botao href="#planos">Quero começar essa jornada com o Raville</Botao>
+            <Botao href={links.ctaPrincipal}>Quero começar essa jornada com o Raville</Botao>
           </Reveal>
         </div>
       </div>

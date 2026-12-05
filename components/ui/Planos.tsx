@@ -27,7 +27,7 @@ export default function Planos({ claro = false }: { claro?: boolean }) {
             <p className={`mt-6 flex items-center gap-2 text-sm ${claro && !p.destaque ? "text-ink-2" : "text-fog"}`}>
               <ShieldCheck size={16} className="text-cta" /> Garantia de 15 dias incondicional
             </p>
-            <Botao href={i === 0 ? links.checkoutMensal : links.checkoutAnual} className="mt-6 w-full">
+            <Botao href={i === 0 ? links.checkoutMensal : links.checkoutAnual} className="mt-6 w-full" evento={i === 0 ? "checkout_mensal" : "checkout_anual"}>
               {p.cta}
             </Botao>
           </Reveal>

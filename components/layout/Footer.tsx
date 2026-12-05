@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { legais, links, marca, nav } from "@/lib/site";
+import { legais, links, marca, nav, navExtra } from "@/lib/site";
+import PreferenciasCookies from "@/components/analytics/PreferenciasCookies";
 import { Marca } from "./Header";
 
 export default function Footer() {
@@ -24,7 +25,7 @@ export default function Footer() {
         <nav aria-label="Site">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold">Site</p>
           <ul className="space-y-2.5 text-sm">
-            {nav.map((l) => (
+            {[{ label: "Início", href: "/" }, ...nav, ...navExtra].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-fog transition hover:text-cream">
                   {l.label}
@@ -57,6 +58,9 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <PreferenciasCookies />
+            </li>
           </ul>
         </nav>
       </div>

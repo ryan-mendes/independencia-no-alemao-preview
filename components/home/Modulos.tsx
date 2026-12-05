@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import Reveal from "@/components/motion/Reveal";
 import Botao from "@/components/ui/Botao";
 import { modulos } from "@/lib/conteudo";
-import { img } from "@/lib/site";
+import { img, links } from "@/lib/site";
 
 /**
  * Sticky scroll: a foto do Raville com a bandeira fica presa na tela
@@ -64,7 +64,7 @@ export default function Modulos() {
             ))}
           </ol>
           <Reveal className="mt-[14vh]">
-            <Botao href="#planos">Quero entrar no Independência no Alemão</Botao>
+            <Botao href={links.ctaPrincipal}>Quero entrar no Independência no Alemão</Botao>
           </Reveal>
         </div>
       </div>

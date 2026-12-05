@@ -15,7 +15,7 @@ export default function CtaFinal() {
         <span className="flag-line mx-auto block h-[3px] w-16" aria-hidden />
         <h2 className="mt-8 text-[clamp(2.2rem,5.4vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-cream text-balance">{marca.slogan}</h2>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Botao href="#planos">Começar agora com risco zero</Botao>
+          <Botao href={links.ctaPrincipal}>Começar agora com risco zero</Botao>
           <Botao href={links.whatsapp} variante="ghost">
             Tirar uma dúvida no WhatsApp
           </Botao>
